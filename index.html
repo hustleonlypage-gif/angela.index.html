@@ -170,7 +170,7 @@ nav.top a{font-size:max(12px,1.15vw)}
 (function(){
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var el=document.scrollingElement, goal=0, pos=0, on=false;
-  function glide(){ pos+=(goal-pos)*0.09; if(Math.abs(goal-pos)<0.6){pos=goal;on=false;} el.scrollTop=pos; if(on) requestAnimationFrame(glide); }
+  function glide(){ pos+=(goal-pos)*0.075; if(Math.abs(goal-pos)<0.6){pos=goal;on=false;} el.scrollTop=pos; if(on) requestAnimationFrame(glide); }
   addEventListener('wheel',function(e){
     if(e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)) return;
     var max=el.scrollHeight-el.clientHeight, d=e.deltaY*(e.deltaMode===1?32:1);
@@ -180,26 +180,6 @@ nav.top a{font-size:max(12px,1.15vw)}
     e.preventDefault(); goal=next;
     if(!on){on=true;requestAnimationFrame(glide);}
   },{passive:false});
-})();
-</script>
-<script>
-/* yellow rectangles glide up softly while you scroll */
-(function(){
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var items=[].map.call(document.querySelectorAll('.banner'),function(b){return {el:b,y:0};});
-  function frame(){
-    var H=innerHeight;
-    items.forEach(function(it){
-      var r=it.el.getBoundingClientRect();
-      var base=r.top-it.y;                      /* position without the glide */
-      var t=Math.max(0,Math.min(1,(base-H*0.3)/(H*0.7)));
-      t=Math.min(t,Math.max(0,document.scrollingElement.scrollHeight-H-scrollY)/(H*0.7));
-      it.y+=(t*150-it.y)*0.07;
-      it.el.style.translate='0 '+(it.y/(it.el.currentCSSZoom||1)).toFixed(2)+'px';
-    });
-    requestAnimationFrame(frame);
-  }
-  frame();
 })();
 </script>
 </body>
